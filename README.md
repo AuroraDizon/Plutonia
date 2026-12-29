@@ -8,15 +8,28 @@ A home for series bibles: who your characters are, where they live, what they ca
 - **Bring in an Obsidian vault.** The vault is only read. Do it again later and only what's new comes in.
 - **PDFs and ebooks** (.epub) in the same sections, read inside Plutonia; it remembers your page. Drag files in from anywhere.
 - **Save a website** as a tidy page with its pictures, or as an exact PDF.
-- **Friends**, with friend codes. Choose who can read which bible, and also novels from [Neptune](https://github.com/AuroraDizon/Neptune), notebooks from [Tempest](https://github.com/AuroraDizon/Tempest) and notes from [Pallas](https://github.com/AuroraDizon/Pallas). They can read and never change. Send each other files by dropping them on a friend's page.
+- **Write in a bible together.** Send one invitation, a message to paste, and you can both write in the bibles you choose, even on the same page at the same time.
+- **Let friends read**, without writing: your bibles, and also novels from [Neptune](https://github.com/AuroraDizon/Neptune), notebooks from [Tempest](https://github.com/AuroraDizon/Tempest) and notes from [Pallas](https://github.com/AuroraDizon/Pallas). Send each other files by dropping them on a friend's page.
 - **On all your Windows PCs**, through a computer of your own. Everything is locked before it leaves your PC.
 - Save a whole bible as ordinary files at any time: your pages are plain Markdown.
 
-## What friends see
+## Writing together
 
-Nothing, until both of you agreed and you switched something on. Pages and sections marked private never go along, and neither do Neptune's notes and scrap paper. Each friend gets a locked copy that only they can open. The server in the middle can't read it; it does see that two people share, and how much. What a friend has read already can't be taken back.
+One of you needs a home server: [Gravity](https://github.com/AuroraDizon/SollessSync) 1.4.0 or newer, or Plutonia itself (open Devices and choose “Use this PC”; it works while that PC is on). Then:
 
-Friends can read, not write, for now. They need the same home server as you, and Plutonia can be that server: open Devices and choose “Use this PC”. It works while that PC is on. Devices then shows the address and server code your friend types in their own Plutonia. From outside your home they need an address that reaches it, such as Tailscale’s.
+1. Open Friends, choose “Invite someone”, and send them the message it makes.
+2. They choose “I have an invitation” in their Plutonia and paste it. They need no server, code or words of their own.
+3. Switch on the bibles you want to write in together.
+
+An invitation made in Neptune 1.7.0 or newer works in Plutonia too, for the same two people. Send it privately: whoever has the message can get in. From outside your home, the other person needs a way to reach your server, such as Tailscale.
+
+Both of you can change every page. Hearts stay your own, and pages and sections marked private never go along. When you stop, you both keep what you have. Stopping with someone also ends what you share with them in Neptune.
+
+## Letting friends read
+
+This way uses friend codes, and both of you need to be on the same home server. Friends see nothing until both of you agreed and you switched something on. Private pages never go along, and neither do Neptune's notes and scrap paper.
+
+Either way, everything is locked before it leaves your PC. The server in the middle can't read it; it does see that two people share, and how much. What someone has read already can't be taken back.
 
 ## Building
 

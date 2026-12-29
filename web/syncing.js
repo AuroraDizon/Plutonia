@@ -19,20 +19,24 @@ const Syncing = (() => {
   let sync = null, friends = null, on = false, run = 0, state = '', why = '', S = null, lane = Promise.resolve(), timer = 0, wake = () => {}, filing = false, fileAgain = false, left = 0, oldServer = false;
   const cfg = () => App.settings.sync, solo = f => lane = lane.then(f, f), at = (id, t) => `plutonia/${id}/${t}`;
   const split = p => { const m = /^plutonia\/([A-Za-z0-9-]{1,40})\/(b|p-[A-Za-z0-9-]{1,36})$/.exec(p); return m && [m[1], m[2]]; };
-  async function bases(id) { if (!base.has(id)) { const f = await Keep.json(`/_data/${id}/base`).catch(() => ({})); base.set(id, new Map(Object.entries(f).filter(([, v]) => v && typeof v.data === 'string'))); } return base.get(id); }
+  async function bases(id) { if (!base.has(id)) { const f = await Keep.json(`/_data/${id}/base`).catch(() => ({})); base.set(id, new Map(Object.entries(f).filter(([k, v]) => !k.startsWith('w-') && v && typeof v.data === 'string'))); } return base.get(id); }
   async function common(id, t, rev, data) { (await bases(id)).set(t, { rev, data }); await Keep.save(`${id}/base/${t}.json`, { rev, data }); }
   const tell = (s, w = '') => { if (s === state && w === why) return; state = s; why = w; App.synced(); };
   const trouble = e => { if (!e.why) console.warn('sync', e); tell(e.why === 'offline' ? 'offline' : 'stuck', e.why || 'app'); };
   // what this device has: thing -> text
   const local = async id => { const b = await App.whole(id); if (!b) return new Map(); return new Map([['b', JSON.stringify(b.meta)], ...[...b.items.values()].map(i => ['p-' + i.id, JSON.stringify(i)])]); };
-  async function came(id, t, rev, bytes) { const theirs = td.decode(bytes), b = (await bases(id)).get(t), mine = (await local(id)).get(t), T = JSON.parse(theirs); const r = mine === undefined ? T : Joined(b ? JSON.parse(b.data) : undefined, JSON.parse(mine), T);
-    if (JSON.stringify(r) !== mine) await App.take(id, t, r); await common(id, t, rev, theirs); }
+  // a page that's shared gets its words from the shared space (together.js): from one's own devices only what is one's own
+  const mineStays = (t, o, a, b) => { if (t === 'b') return Joined(o, a, b); const r = { ...a }; for (const k of ['love', 'private', 'from', 'seed']) { const v = JSON.stringify(a[k]) === JSON.stringify(o[k]) ? b[k] : a[k]; if (v === undefined) delete r[k]; else r[k] = v; } return r; };
+  const order = d => { const o = JSON.parse(d); return JSON.stringify(Object.keys(o).sort().map(k => [k, o[k]])); };
+  async function came(id, t, rev, bytes) { await Together.ready(id); const theirs = td.decode(bytes), b = (await bases(id)).get(t), mine = (await local(id)).get(t), T = JSON.parse(theirs); const M = mine && JSON.parse(mine); if (t === 'b' && M && !M.circle && T.joined) { delete T.circle; delete T.joined; } // another device took it from a friend, but it was here already: only sharing it oneself shares it
+    const r = mine === undefined ? T : t !== 'b' && T.private && !M.private && Together.same(id, t) ? T : Together.holds(id, t) ? mineStays(t, b ? JSON.parse(b.data) : {}, JSON.parse(mine), T) : Joined(b ? JSON.parse(b.data) : undefined, JSON.parse(mine), T);
+    if (JSON.stringify(r) !== mine) { await App.take(id, t, r); if (t === 'b' && M?.circle && !r.circle) await Together.left(id); } await common(id, t, rev, theirs); }
   const pool = async (list, f, n = 6) => { const l = [...list]; let bad; await Promise.all(Array.from({ length: n }, async () => { while (l.length && !bad) try { await f(l.shift()); } catch (e) { bad ||= e; } })); if (bad) throw bad; };
   async function pull(items) { const mine = items.map(i => [i, split(i.path)]).filter(x => x[1]); const first = mine.filter(x => x[1][1] === 'b'); // the bible before its pages
     const one = async ([i, [id, t]]) => { const b = (await bases(id)).get(t); if (i.gone || b?.rev === i.rev) return; const g = await sync.get(i.path); if (g) await came(id, t, g.rev, g.bytes); };
     await pool(first, one); await pool(mine.filter(x => x[1][1] !== 'b'), one);
     for (const i of items) { const m = /^plutonia\/.*\/[fv]-/.test(i.path); if (m) i.gone ? delete S.files[i.path] : S.files[i.path] = 1; } }
-  async function send() { for (const id of App.bibles()) { const b = await bases(id), l = await local(id), out = [...l].filter(([t, d]) => b.get(t)?.data !== d || !b.get(t)?.rev);
+  async function send() { for (const id of App.bibles()) { const b = await bases(id), l = await local(id), busy = Together.circleOf(id) && !Together.quiet(id); await Together.ready(id); let held = false; const out = [...l].filter(([t, d]) => { const v = b.get(t); if (v?.rev && v.data === d) return false; if (t === 'b' || !Together.holds(id, t)) return true; if (v?.rev && order(v.data) === order(d)) return false; if (busy) held = true; return !busy; }); if (held) later(Together.QUIET + 1000);
       left = out.length; if (out.length > 30) App.synced(); await pool(out, async ([t, d]) => { if (!on) return; const r = await sync.put(at(id, t), te.encode(d), b.get(t)?.rev || 0); if (--left % 25 === 0) App.synced();
         if (r.ok) await common(id, t, r.rev, d); else if (r.bytes) { await came(id, t, r.rev, r.bytes); later(300); } else { await common(id, t, 0, b.get(t)?.data ?? d); later(300); } }); left = 0; } }
   const push = () => on ? solo(async () => { try { await send(); await extras(); tell('ok'); if (!oldServer) await friends?.mirror(); } catch (e) { trouble(e); } files(); }) : null;
@@ -51,8 +55,8 @@ const Syncing = (() => {
         await Keep.save('sync.json', S); if (moved && !oldServer) { moved = 0; await solo(() => friends?.mirror()); } } while (fileAgain && on); }
     catch (e) { trouble(e); } finally { filing = false; App.synced(); } }
   async function up(p, blob) { const r = await sync.put(p, new Uint8Array(await blob.arrayBuffer()), 0); if (r.ok || r.rev) S.files[p] = 1; }
-  const fetchFile = async (id, i) => { const g = sync && await sync.get(at(id, 'f-' + i.file)); if (!g) throw Error('This file isn’t on this device or the home server yet.'); await Keep.file(new Blob([g.bytes]), i.ext, i.file); };
-  const fetchView = async (id, i) => { const g = sync && await sync.get(at(id, 'v-' + i.file)); if (!g) return null; await ask(`/_view/${i.file}.webp`, { method: 'PUT', body: new Blob([g.bytes]) }); return new Blob([g.bytes], { type: 'image/webp' }); };
+  const fetchFile = async (id, i) => { const w = await Together.bytes(id, 'f-' + i.file), g = w ? { bytes: w } : sync && await sync.get(at(id, 'f-' + i.file)); if (!g) throw Error('This file isn’t on this device or the home server yet.'); await Keep.file(new Blob([g.bytes]), i.ext, i.file); };
+  const fetchView = async (id, i) => { const w = await Together.bytes(id, 'v-' + i.file), g = w ? { bytes: w } : sync && await sync.get(at(id, 'v-' + i.file)); if (!g) return null; await ask(`/_view/${i.file}.webp`, { method: 'PUT', body: new Blob([g.bytes]) }); return new Blob([g.bytes], { type: 'image/webp' }); };
 
   // ---- from the other apps on this PC (nearby.go): each only when it was switched on
   async function extras() { const n = App.settings.near || {}, dev = App.settings.device, want = new Map(), had = S.extra ||= {};
@@ -69,6 +73,7 @@ const Syncing = (() => {
       const r = await sync.changes(S.since || 0, quick ? 0 : 25); if (me !== run) return; App.answered(sync.address);
       if (r.restarted) { S.since = 0; S.files = {}; S.extra = {}; for (const id of App.bibles()) for (const [t, v] of await bases(id)) await common(id, t, 0, v.data); friends = null; continue; }
       if (r.items.length) await solo(() => pull(r.items)); if (me !== run) return; if (S.since !== r.since) { S.since = r.since; await Keep.save('sync.json', S); }
+      if (quick || r.items.some(i => i.path === 'together/all')) Together.meet();
       if (r.items.some(i => !/\/[fv]-/.test(i.path)) || quick) { App.pulled(); await push(); } else tell('ok');
       if (friends && Date.now() - peopleAt > 60000) { peopleAt = Date.now(); await friends.look(); } quick = false; wait = 2000;
     } catch (e) { if (me !== run) return; trouble(e);
@@ -110,5 +115,6 @@ const Syncing = (() => {
       catch (x) { b.disabled = false; say(WHY[x.why] || (x.message === 'other' ? 'Another copy of Gravity is already running on this PC. Choose “First device” and give its address and code.' : 'That didn’t work: ' + x.message)); } return; }
     if (k === 'off') { if (!await App.sure('Stop syncing this device?', 'Your bibles stay here. They just won’t change together with your other devices, and friends stop getting your changes.', 'Stop syncing')) return; await off(); step = ''; } else step = k === 'done' ? '' : k; App.synced(true);
     if (k === 'other') { seen = null; seen = await find().catch(() => []); if (step === 'other') { const f = document.getElementById('sfound'), a = document.getElementById('saddr'); if (f) f.textContent = found(); if (a && !a.value && seen[0]) a.value = seen[0]; } } });
-  return { start, later, push, page, line, lookHome, fetchFile, fetchView, get sync() { return on ? sync : null; }, get friends() { return friends; }, get old() { return oldServer; }, get on() { return on; }, get state() { return state; }, get home() { return H; } };
+  const last = async (id, t) => { const v = (await bases(id)).get(t); return v ? JSON.parse(v.data) : null; };
+  return { last, start, later, push, page, line, lookHome, fetchFile, fetchView, get sync() { return on ? sync : null; }, get friends() { return friends; }, get old() { return oldServer; }, get on() { return on; }, get state() { return state; }, get home() { return H; } };
 })();

@@ -108,3 +108,7 @@ input[type=range]{accent-color:var(--accent);width:220px}input[type=radio],input
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #coming{position:fixed;left:calc(50% + var(--side)/2);bottom:32px;transform:translateX(-50%);z-index:6;padding:12px 24px 15px;border-radius:20px;min-width:300px;background-color:rgba(24,18,22,.9)}#coming span{display:block;margin-bottom:8px}.opening{color:var(--soft);font-size:24px}
 #theirs{margin-bottom:26px!important}
+
+/* writing together */
+#mate{display:block;margin:-8px 6px 12px 64px;font-size:15px;line-height:1.25;color:var(--soft);overflow-wrap:anywhere}#mate[hidden]{display:none}#mate:hover{color:var(--ink)}#mate .on{display:inline-block;width:8px;height:8px;border-radius:50%;background:#9ccf9a;margin-inline-end:7px}.circle{border-top:1px solid var(--line);padding:4px 0 18px;margin-top:14px}.circle h3{margin-top:14px}#readers summary{font-size:20px}#readers h2{margin-top:16px}#ask label:not(.ticks label):not(.switchrow){display:block;margin:12px 0}
+#people .row+.soft,section .row+.soft{margin-top:14px}
