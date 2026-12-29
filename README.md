@@ -11,6 +11,7 @@ A home for series bibles: who your characters are, where they live, what they ca
 - **Write in a bible together.** Send one invitation, a message to paste, and you can both write in the bibles you choose, even on the same page at the same time.
 - **Let friends read**, without writing: your bibles, and also novels from [Neptune](https://github.com/AuroraDizon/Neptune), notebooks from [Tempest](https://github.com/AuroraDizon/Tempest) and notes from [Pallas](https://github.com/AuroraDizon/Pallas). Send each other files by dropping them on a friend's page.
 - **On all your Windows PCs**, through a computer of your own. Everything is locked before it leaves your PC.
+- **An old library to work in**: bibles are leather books, sections are catalogue drawers, pages are old paper. Prefer the night sky? Settings, Look.
 - Save a whole bible as ordinary files at any time: your pages are plain Markdown.
 
 ## Writing together
@@ -37,6 +38,6 @@ See [BUILDING.md](BUILDING.md).
 
 ## Thanks
 
-Pluto was photographed by NASA's New Horizons in July 2015 (NASA/JHUAPL/SwRI). PDFs are shown with [pdf.js](https://mozilla.github.io/pdf.js/) (Apache 2.0). The letters are under the SIL Open Font License, in `web/fonts`.
+Pluto was photographed by NASA's New Horizons in July 2015 (NASA/JHUAPL/SwRI). PDFs are shown with [pdf.js](https://mozilla.github.io/pdf.js/) (Apache 2.0). The letters are under the SIL Open Font License (Special Elite: Apache 2.0), in `web/fonts`. The library was made in [Blender](https://www.blender.org).
 
 MIT license. Made by Solless.

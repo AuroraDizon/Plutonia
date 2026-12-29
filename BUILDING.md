@@ -2,7 +2,7 @@
 
 Needs Go and Python 3. The version is in `web/app.js` (`VERSION`) and `main.go` (`appVersion`).
 
-    python tools/winres.py plutonia.ico 0.2.0
+    python tools/winres.py plutonia.ico 0.3.0
     GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-H windowsgui" -o Plutonia.exe .
 
 `synchome/`, and `sync.js`, `friends.js`, `invite.js`, `words.js`, `notebooks.js`, `paper.js`, `draw.js` and `update.js` in `web/vendor/`, are copies from Gravity: change them there first.
