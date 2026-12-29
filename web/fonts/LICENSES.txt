@@ -1,0 +1,34 @@
+Fonts in Plutonia
+
+All of these fonts are licensed under the SIL Open Font License, Version 1.1
+(https://openfontlicense.org). They were taken from the Fontsource packages (https://fontsource.org).
+
+- EB Garamond: Copyright 2017 The EB Garamond Project Authors
+- IM Fell English SC: Copyright (c) 2010, Igino Marini
+- OpenDyslexic: Copyright (c) 2019 Abbie Gonzalez, with Reserved Font Name OpenDyslexic
+
+Literata: Copyright 2017 The Literata Project Authors (https://github.com/googlefonts/literata) SIL Open Font License 1.1 (OFL.txt).
+
+Lora: Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name "Lora". SIL Open Font License 1.1 (OFL.txt).
+
+Crimson Pro: Copyright 2018 The Crimson Pro Project Authors (https://github.com/Fonthausen/CrimsonPro) SIL Open Font License 1.1 (OFL.txt).
+
+Libre Baskerville: Copyright 2012 The Libre Baskerville Project Authors (https://github.com/impallari/Libre-Baskerville) with Reserved Font Name Libre Baskerville. SIL Open Font License 1.1 (OFL.txt).
+
+Alegreya: Copyright 2011 The Alegreya Project Authors (https://github.com/huertatipografica/Alegreya) SIL Open Font License 1.1 (OFL.txt).
+
+Spectral: Copyright 2017 The Spectral Project Authors (https://github.com/productiontype/Spectral) SIL Open Font License 1.1 (OFL.txt).
+
+Vollkorn: Copyright 2017 The Vollkorn Project Authors (https://github.com/FAlthausen/Vollkorn-Typeface) SIL Open Font License 1.1 (OFL.txt).
+
+Lexend: Copyright 2018 The Lexend Project Authors (https://github.com/googlefonts/lexend), with Reserved Font Name “RevReading Lexend”. SIL Open Font License 1.1 (OFL.txt).
+
+Comic Neue: Copyright 2014 The Comic Neue Project Authors (https://github.com/crozynski/comicneue) SIL Open Font License 1.1 (OFL.txt).
+
+IBM Plex Mono: Copyright © 2017 IBM Corp. with Reserved Font Name "Plex" SIL Open Font License 1.1 (OFL.txt).
+
+Nunito Sans: Copyright 2016 The Nunito Sans Project Authors (https://github.com/Fonthausen/NunitoSans) SIL Open Font License 1.1 (OFL.txt).
+
+Atkinson Hyperlegible: Copyright 2020 Braille Institute of America, Inc. SIL Open Font License 1.1 (OFL.txt).
+
+Courier Prime: Copyright 2015 The Courier Prime Project Authors (https://github.com/quoteunquoteapps/CourierPrime). SIL Open Font License 1.1 (OFL.txt).

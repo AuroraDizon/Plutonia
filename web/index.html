@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Plutonia</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon.png">
+</head>
+<body>
+<div id="sky" aria-hidden="true"><canvas id="stars"></canvas><img id="pluto" src="pluto.webp" alt=""></div>
+<aside id="side" aria-label="Bible"></aside>
+<main id="main" tabindex="-1"></main>
+<button id="add" class="glass" aria-haspopup="menu" aria-label="Add something"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Add</span></button>
+<div id="pop" class="glass" role="menu" hidden></div>
+<div id="drop" hidden><div class="glass"><svg viewBox="0 0 24 24"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19h14"/></svg><b>Drop to add</b><span id="dropto"></span></div></div>
+<div id="light" role="dialog" aria-label="Picture" hidden></div>
+<dialog id="ask" class="glass"></dialog>
+<div id="toast" class="glass" role="status" hidden></div>
+<input type="file" id="pick" multiple hidden>
+<script src="keep.js"></script>
+<script src="merge.js"></script>
+<script src="md.js"></script>
+<script src="clip.js"></script>
+<script src="ebook.js"></script>
+<script src="vendor/words.js"></script>
+<script src="vendor/sync.js"></script>
+<script src="vendor/friends.js"></script>
+<script src="vendor/paper.js"></script>
+<script src="vendor/draw.js"></script>
+<script src="vendor/notebooks.js"></script>
+<script src="vendor/update.js"></script>
+<script src="app.js"></script>
+<script src="viewer.js"></script>
+<script src="editor.js"></script>
+<script src="people.js"></script>
+<script src="more.js"></script>
+<script src="syncing.js"></script>
+<script src="start.js"></script>
+</body>
+</html>
