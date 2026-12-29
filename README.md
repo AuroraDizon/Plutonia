@@ -19,7 +19,7 @@ A home for series bibles: who your characters are, where they live, what they ca
 From the [newest release](https://github.com/AuroraDizon/Plutonia/releases/latest):
 
 - **Windows:** download `Plutonia.exe` and open it.
-- **Android 10 or newer:** download the `.apk` on the phone or tablet and open it. Android asks before it installs apps from outside the Play Store.
+- **Android 10 or newer:** download the `.apk` on the phone or tablet and open it. Android asks before it installs apps from outside the Play Store. The Android app is new and hasn't been tried on a real device yet: tell us in [Issues](https://github.com/AuroraDizon/Plutonia/issues) how it goes.
 
 The Android app does everything the Windows one does, except being the home server, saving a website as an exact PDF, and reading what your other apps keep on a PC.
 
