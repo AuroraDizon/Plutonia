@@ -236,3 +236,6 @@ func tag(h uintptr, exe string) bool {
 	set(5, "Plutonia.Desktop")
 	return true
 }
+
+// attached: only the Android app has something to say (droid.go).
+func attached(*App) { select {} }

@@ -1,4 +1,4 @@
-//go:build !windows
+//go:build !windows && !android && !droid
 
 package main
 
@@ -28,3 +28,5 @@ func browser() string {
 func openFile(p string)        { fmt.Println("open", p) }
 func pickFolder(string) string { return os.Getenv("PLUTONIA_PICK") }
 func quiet(*exec.Cmd)          {}
+
+func attached(*App) { select {} }

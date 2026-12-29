@@ -15,7 +15,7 @@ import (
 	"plutonia/synchome"
 )
 
-const appVersion = "0.3.0"
+const appVersion = "0.4.0"
 
 const firstPort = 47951
 
@@ -123,7 +123,7 @@ func main() {
 	url := a.ticket()
 	if *noWindow {
 		fmt.Println(url)
-		select {}
+		attached(a)
 	}
 	if resumed {
 		// its window finds this one by itself

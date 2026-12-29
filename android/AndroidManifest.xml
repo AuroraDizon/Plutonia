@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="app.solless.plutonia" android:versionCode="1" android:versionName="0.4.0">
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="35" />
+    <!-- For syncing with a home server, saving websites, and updates -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- For updating itself; Android asks first, and only takes one signed with the same key -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
+    <!-- extractNativeLibs: the program that keeps the files (libplutonia.so) is started from there -->
+    <application android:label="Plutonia" android:icon="@mipmap/ic_launcher" android:allowBackup="false"
+        android:theme="@android:style/Theme.Material.NoActionBar" android:hardwareAccelerated="true" android:largeHeap="true"
+        android:resizeableActivity="true" android:extractNativeLibs="true" android:networkSecurityConfig="@xml/network">
+        <activity android:name=".Main" android:exported="true" android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard|uiMode|density|navigation|touchscreen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="application/pdf" />
+                <data android:mimeType="application/epub+zip" />
+                <data android:mimeType="text/markdown" />
+            </intent-filter>
+        </activity>
+        <!-- lends a copy of one file to the app it's opened in -->
+        <provider android:name=".Lend" android:authorities="app.solless.plutonia.lend" android:exported="false" android:grantUriPermissions="true" />
+        <receiver android:name=".Fresh" android:exported="false" />
+    </application>
+</manifest>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The page talks only to Plutonia's own program on this device; that one does the rest. A home server on the
+     local network is asked for updates too, without https: what it sends is checked (Fresh.java). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

@@ -1,5 +1,7 @@
 // Asks Plutonia itself (web.go) for things: files, settings, the home server, the web.
-const Droid = null, asked = new Map(); let askedN = 0; // update.js knows about Android too
+// On Android the same program answers (droid.go), and the app around the page does a few things more (Main.java).
+const Droid = window.PlutoniaAndroid || null, PC = Droid ? 'this device' : 'this PC', asked = new Map(); let askedN = 0;
+function netDone(id, v) { asked.get(id)?.(v); asked.delete(id); }
 const ask = async (at, o) => { const r = await fetch(at, o); if (!r.ok) throw Object.assign(Error((await r.text()).trim() || 'It didn’t work.'), { status: r.status }); return r; };
 const Keep = {
   json: async at => (await ask(at)).json(),
@@ -34,8 +36,8 @@ const Crowd = (() => { const wait = []; let out = 0, big = 0; const queue = [], 
     for (const x of left) x.no(Error('no answer')); out--; go(); }
   const next = () => { while (big < 2 && queue.length) { big++; const [f, ok, no] = queue.shift(); f().then(ok, no).finally(() => { big--; next(); }); } };
   return { fits, add, lane: f => new Promise((ok, no) => { queue.push([f, ok, no]); next(); }) }; })();
-const home = async what => (await ask('/_home' + (what ? '?do=' + what : ''), { method: what ? 'POST' : 'GET' })).json();
-const find = async () => (await ask('/_find')).json();
+const home = async what => Droid ? {} : (await ask('/_home' + (what ? '?do=' + what : ''), { method: what ? 'POST' : 'GET' })).json();
+const find = async () => Droid ? new Promise(k => { const id = ++askedN; asked.set(id, k); Droid.find(id); }) : (await ask('/_find')).json();
 const uid = () => [...crypto.getRandomValues(new Uint8Array(8))].map(b => b.toString(16).padStart(2, '0')).join('');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const plain = s => s.replace(/&(amp|lt|gt|quot|#39);/g, (_, k) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[k]);

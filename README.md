@@ -2,7 +2,7 @@
 
 # Plutonia
 
-A home for series bibles: who your characters are, where they live, what they carry. For Windows. Named after Pluto, whose bright heart is on the logo.
+A home for series bibles: who your characters are, where they live, what they carry. For Windows and Android. Named after Pluto, whose bright heart is on the logo.
 
 - **Pages** with pictures and links to each other, in sections of your own. Keep the ones you love close with a heart. Older versions are kept.
 - **Bring in an Obsidian vault.** The vault is only read. Do it again later and only what's new comes in.
@@ -10,13 +10,22 @@ A home for series bibles: who your characters are, where they live, what they ca
 - **Save a website** as a tidy page with its pictures, or as an exact PDF.
 - **Write in a bible together.** Send one invitation, a message to paste, and you can both write in the bibles you choose, even on the same page at the same time.
 - **Let friends read**, without writing: your bibles, and also novels from [Neptune](https://github.com/AuroraDizon/Neptune), notebooks from [Tempest](https://github.com/AuroraDizon/Tempest) and notes from [Pallas](https://github.com/AuroraDizon/Pallas). Send each other files by dropping them on a friend's page.
-- **On all your Windows PCs**, through a computer of your own. Everything is locked before it leaves your PC.
+- **On all your PCs, phones and tablets**, through a computer of your own. Everything is locked before it leaves the device.
 - **An old library to work in**: bibles are leather books, sections are catalogue drawers, pages are old paper. Prefer the night sky? Settings, Look.
 - Save a whole bible as ordinary files at any time: your pages are plain Markdown.
 
+## Getting it
+
+From the [newest release](https://github.com/AuroraDizon/Plutonia/releases/latest):
+
+- **Windows:** download `Plutonia.exe` and open it.
+- **Android 10 or newer:** download the `.apk` on the phone or tablet and open it. Android asks before it installs apps from outside the Play Store.
+
+The Android app does everything the Windows one does, except being the home server, saving a website as an exact PDF, and reading what your other apps keep on a PC.
+
 ## Writing together
 
-One of you needs a home server: [Gravity](https://github.com/AuroraDizon/SollessSync) 1.4.0 or newer, or Plutonia itself (open Devices and choose “Use this PC”; it works while that PC is on). Then:
+One of you needs a home server: [Gravity](https://github.com/AuroraDizon/SollessSync) 1.4.0 or newer, or Plutonia itself (on a Windows PC, open Devices and choose “Use this PC”; it works while that PC is on). Then:
 
 1. Open Friends, choose “Invite someone”, and send them the message it makes.
 2. They choose “I have an invitation” in their Plutonia and paste it. They need no server, code or words of their own.
@@ -30,7 +39,7 @@ Both of you can change every page. Hearts stay your own, and pages and sections 
 
 This way uses friend codes, and both of you need to be on the same home server. Friends see nothing until both of you agreed and you switched something on. Private pages never go along, and neither do Neptune's notes and scrap paper.
 
-Either way, everything is locked before it leaves your PC. The server in the middle can't read it; it does see that two people share, and how much. What someone has read already can't be taken back.
+Either way, everything is locked before it leaves your device. The server in the middle can't read it; it does see that two people share, and how much. What someone has read already can't be taken back.
 
 ## Building
 
