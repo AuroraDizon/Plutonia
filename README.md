@@ -25,7 +25,7 @@ The Android app does everything the Windows one does, except being the home serv
 
 ## Writing together
 
-One of you needs a home server: [Gravity](https://github.com/AuroraDizon/SollessSync) 1.4.0 or newer, or Plutonia itself (on a Windows PC, open Devices and choose “Use this PC”; it works while that PC is on). Then:
+One of you needs a home server: [Gravity](https://github.com/AuroraDizon/Gravity) 1.4.0 or newer, or Plutonia itself (on a Windows PC, open Devices and choose “Use this PC”; it works while that PC is on). Then:
 
 1. Open Friends, choose “Invite someone”, and send them the message it makes.
 2. They choose “I have an invitation” in their Plutonia and paste it. They need no server, code or words of their own.
