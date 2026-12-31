@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="app.solless.plutonia" android:versionCode="1" android:versionName="0.4.0">
+    package="app.solless.plutonia" android:versionCode="2" android:versionName="0.4.1">
     <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="35" />
     <!-- For syncing with a home server, saving websites, and updates -->
     <uses-permission android:name="android.permission.INTERNET" />

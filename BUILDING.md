@@ -2,7 +2,7 @@
 
 Needs Go and Python 3. The version is in `web/app.js` (`VERSION`) and `main.go` (`appVersion`).
 
-    python tools/winres.py plutonia.ico 0.4.0
+    python tools/winres.py plutonia.ico 0.4.1
     GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-H windowsgui" -o Plutonia.exe .
 
 For Android, `android/build.py` (Google's tools, on Windows or Linux) or `android/build.sh` (Debian's packages); their tops say what they need. The app is the same Go program, started by a small Java part that shows its pages (`android/src`, `droid.go`). The version is in `android/AndroidManifest.xml` too: raise both numbers. A fork needs its own signing key and its own address in `Fresh.java`.

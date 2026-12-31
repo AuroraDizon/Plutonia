@@ -15,7 +15,7 @@ import (
 	"plutonia/synchome"
 )
 
-const appVersion = "0.4.0"
+const appVersion = "0.4.1"
 
 const firstPort = 47951
 
