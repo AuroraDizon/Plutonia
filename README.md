@@ -49,4 +49,4 @@ See [BUILDING.md](BUILDING.md).
 
 Pluto was photographed by NASA's New Horizons in July 2015 (NASA/JHUAPL/SwRI). PDFs are shown with [pdf.js](https://mozilla.github.io/pdf.js/) (Apache 2.0). The letters are under the SIL Open Font License (Special Elite: Apache 2.0), in `web/fonts`. The library was made in [Blender](https://www.blender.org).
 
-MIT license. Made by Solless.
+MIT license. Made by Nox Requiem.
