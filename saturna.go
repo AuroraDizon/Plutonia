@@ -51,7 +51,7 @@ func (a *App) saturnaConnect(at, code string) error {
 		u.Host += ":47970"
 	}
 	base := u.Scheme + "://" + u.Host
-	b, _ := json.Marshal(map[string]string{"code": code, "name": "Plutonia"})
+	b, _ := json.Marshal(map[string]string{"code": code, "name": "Plutonia Archive"})
 	q, _ := http.NewRequest("POST", base+"/api/pair", bytes.NewReader(b))
 	q.Header.Set("Authorization", "Bearer")
 	r, err := toSaturna.Do(q)
@@ -110,7 +110,7 @@ func (a *App) serveSaturna(w http.ResponseWriter, r *http.Request, what string) 
 		defer v.Body.Close()
 		if v.StatusCode == 401 {
 			os.Remove(a.saturnaFile())
-			http.Error(w, "Saturna doesn’t know Plutonia any more. Connect again.", 409)
+			http.Error(w, "Saturna doesn’t know Plutonia Archive any more. Connect again.", 409)
 			return
 		}
 		if v.StatusCode != 200 {

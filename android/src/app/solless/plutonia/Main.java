@@ -91,7 +91,7 @@ public class Main extends Activity implements Engine.Ear {
 
     void sorry() {
         android.widget.TextView t = new android.widget.TextView(this);
-        t.setText("Plutonia couldn’t start. Close it and open it again. If that doesn’t help, install it again over this one: your bibles stay.");
+        t.setText("Plutonia Archive couldn’t start. Close it and open it again. If that doesn’t help, install it again over this one: your bibles stay.");
         t.setTextColor(Color.parseColor("#f0e2c6"));
         t.setTextSize(18);
         t.setPadding(60, 160, 60, 60);
@@ -158,7 +158,7 @@ public class Main extends Activity implements Engine.Ear {
         @JavascriptInterface public void find(final int id) { pool.execute(new Runnable() { public void run() { js("netDone(" + id + "," + Find.servers(47931) + ")"); } }); }
         /* a newer version from the home server or GitHub (Fresh.java) */
         @JavascriptInterface public void fresh(final int id, final String at, final boolean github) { pool.execute(new Runnable() { public void run() { js("netDone(" + id + "," + Fresh.look(Main.this, at, github) + ")"); } }); }
-        @JavascriptInterface public void copy(final String t) { runOnUiThread(new Runnable() { public void run() { ((android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("Plutonia", t)); } }); }
+        @JavascriptInterface public void copy(final String t) { runOnUiThread(new Runnable() { public void run() { ((android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("Plutonia Archive", t)); } }); }
         /* the invitation, straight into a chat */
         @JavascriptInterface public void send(final String t) { runOnUiThread(new Runnable() { public void run() { try { startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, t), null)); } catch (Exception e) { Log.w(TAG, e); } } }); }
         @JavascriptInterface public String freshInstall() { return Fresh.install(Main.this); }

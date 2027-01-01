@@ -161,7 +161,7 @@ func versions(dir string) (out []int64) {
 // take keeps a file under the sum of what's in it. want is that sum when it's known already, or "".
 func (s *Shelf) take(r io.Reader, ext, want string) (sum string, size int64, err error) {
 	if kinds[ext] == "" {
-		return "", 0, errors.New("Plutonia can't keep files of this kind.")
+		return "", 0, errors.New("Plutonia Archive can't keep files of this kind.")
 	}
 	dir := filepath.Join(s.dir, "files")
 	if err = os.MkdirAll(dir, 0o700); err != nil {

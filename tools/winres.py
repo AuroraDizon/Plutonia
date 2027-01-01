@@ -22,9 +22,9 @@ def version_info(ver):
     parts = [int(x) for x in (ver.split(".") + ["0"] * 4)[:4]]
     ms, ls = (parts[0] << 16) | parts[1], (parts[2] << 16) | parts[3]
     fixed = struct.pack("<13I", 0xFEEF04BD, 0x00010000, ms, ls, ms, ls, 0x3F, 0, 0x40004, 1, 0, 0, 0)
-    strings = {"CompanyName": "Solless", "FileDescription": "Plutonia, a home for series bibles", "LegalCopyright": "Solless", "FileVersion": ver,
+    strings = {"CompanyName": "Solless", "FileDescription": "Plutonia Archive, a home for series bibles", "LegalCopyright": "Solless", "FileVersion": ver,
                "InternalName": "Plutonia", "OriginalFilename": "Plutonia.exe",
-               "ProductName": "Plutonia", "ProductVersion": ver}
+               "ProductName": "Plutonia Archive", "ProductVersion": ver}
     kids = b"".join(pad4(block(k, utf16z(v), text=True)) for k, v in strings.items())
     table = block("040904B0", children=kids)
     sfi = block("StringFileInfo", children=pad4(table))
@@ -34,7 +34,7 @@ def version_info(ver):
 MANIFEST = b"""<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
   <assemblyIdentity type="win32" name="Plutonia" version="1.0.0.0" processorArchitecture="amd64"/>
-  <description>Plutonia</description>
+  <description>Plutonia Archive</description>
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
     <security><requestedPrivileges><requestedExecutionLevel level="asInvoker" uiAccess="false"/></requestedPrivileges></security>
   </trustInfo>

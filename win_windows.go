@@ -131,7 +131,7 @@ func quiet(c *exec.Cmd) {
 
 func showError(msg string) {
 	m, _ := windows.UTF16PtrFromString(msg)
-	t, _ := windows.UTF16PtrFromString("Plutonia")
+	t, _ := windows.UTF16PtrFromString("Plutonia Archive")
 	windows.MessageBox(0, m, t, windows.MB_ICONERROR)
 }
 
@@ -156,7 +156,7 @@ func eachWindow(fn func(hwnd uintptr, title string)) {
 			return
 		}
 		n, _, _ := pGetWindowText.Call(h, uintptr(unsafe.Pointer(&b[0])), 512)
-		if t := windows.UTF16ToString(b[:n]); t == "Plutonia" {
+		if t := windows.UTF16ToString(b[:n]); t == "Plutonia Archive" || t == "Plutonia" { // its name before 0.4.2
 			fn(h, t)
 		}
 	}
@@ -231,7 +231,7 @@ func tag(h uintptr, exe string) bool {
 		runtime.KeepAlive(p)
 	}
 	set(2, `"`+exe+`"`) // the name, command and icon first: Windows reads them when the ID changes
-	set(4, "Plutonia")
+	set(4, "Plutonia Archive")
 	set(3, exe+",0")
 	set(5, "Plutonia.Desktop")
 	return true

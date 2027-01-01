@@ -113,7 +113,7 @@ func (a *App) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	h.Set("Content-Security-Policy", "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; media-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
 	// a web page somewhere else can't reach in under another name
 	if r.Host != fmt.Sprintf("127.0.0.1:%d", a.port) {
-		http.Error(w, "Plutonia only answers on this computer.", 403)
+		http.Error(w, "Plutonia Archive only answers on this computer.", 403)
 		return
 	}
 	switch p := r.URL.Path; {
@@ -145,12 +145,12 @@ func (a *App) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	case strings.HasPrefix(p, "/_"):
 		c, err := r.Cookie(a.cookie())
 		if err != nil || !same(c.Value, a.token) {
-			http.Error(w, "Open Plutonia from its icon to get in.", 401)
+			http.Error(w, "Open Plutonia Archive from its icon to get in.", 401)
 			return
 		}
 		// other programs on this computer have pages too (same address, other port): only ours may ask
 		if o := r.Header.Get("Origin"); o != a.origin() && !(o == "" && r.Header.Get("Sec-Fetch-Site") == "same-origin") {
-			http.Error(w, "Not from Plutonia's window.", 403)
+			http.Error(w, "Not from Plutonia Archive's window.", 403)
 			return
 		}
 		a.files_(w, r, p)
