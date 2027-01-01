@@ -9,7 +9,7 @@ A home for series bibles: who your characters are, where they live, what they ca
 - **PDFs and ebooks** (.epub) in the same sections, read inside Plutonia Archive; it remembers your page. Drag files in from anywhere.
 - **Save a website** as a tidy page with its pictures, or as an exact PDF.
 - **Write in a bible together.** Send one invitation, a message to paste, and you can both write in the bibles you choose, even on the same page at the same time.
-- **Let friends read**, without writing: your bibles, and also novels from [Neptunia](https://github.com/AuroraDizon/Neptune), notebooks from [Tempest](https://github.com/AuroraDizon/Tempest) and notes from [Pallas](https://github.com/AuroraDizon/Pallas). Send each other files by dropping them on a friend's page.
+- **Let friends read**, without writing: your bibles, and also novels from [Neptuna](https://github.com/AuroraDizon/Neptune), notebooks from [Tempest](https://github.com/AuroraDizon/Tempest) and notes from [Pallas](https://github.com/AuroraDizon/Pallas). Send each other files by dropping them on a friend's page.
 - **On all your PCs, phones and tablets**, through a computer of your own. Everything is locked before it leaves the device.
 - **An old library to work in**: bibles are leather books, sections are catalogue drawers, pages are old paper. Prefer the night sky? Settings, Look.
 - Save a whole bible as ordinary files at any time: your pages are plain Markdown.
@@ -31,13 +31,13 @@ One of you needs a home server: [Gravity](https://github.com/AuroraDizon/Gravity
 2. They choose “I have an invitation” in their Plutonia Archive and paste it. They need no server, code or words of their own.
 3. Switch on the bibles you want to write in together.
 
-An invitation made in Neptunia 1.7.0 or newer works in Plutonia Archive too, for the same two people. Send it privately: whoever has the message can get in. From outside your home, the other person needs a way to reach your server, such as Tailscale.
+An invitation made in Neptuna 1.7.0 or newer works in Plutonia Archive too, for the same two people. Send it privately: whoever has the message can get in. From outside your home, the other person needs a way to reach your server, such as Tailscale.
 
-Both of you can change every page. Hearts stay your own, and pages and sections marked private never go along. When you stop, you both keep what you have. Stopping with someone also ends what you share with them in Neptunia.
+Both of you can change every page. Hearts stay your own, and pages and sections marked private never go along. When you stop, you both keep what you have. Stopping with someone also ends what you share with them in Neptuna.
 
 ## Letting friends read
 
-This way uses friend codes, and both of you need to be on the same home server. Friends see nothing until both of you agreed and you switched something on. Private pages never go along, and neither do Neptunia's notes and scrap paper.
+This way uses friend codes, and both of you need to be on the same home server. Friends see nothing until both of you agreed and you switched something on. Private pages never go along, and neither do Neptuna's notes and scrap paper.
 
 Either way, everything is locked before it leaves your device. The server in the middle can't read it; it does see that two people share, and how much. What someone has read already can't be taken back.
 
