@@ -114,3 +114,4 @@ input[type=range]{accent-color:var(--accent);width:220px}input[type=radio],input
 #people .row+.soft,section .row+.soft{margin-top:14px}
 /* news of a new version (vendor/update.js) */
 #newver{position:fixed;right:16px;top:14px;z-index:20;font-size:14px;padding:6px 14px;min-height:0}dialog.ask{border:1px solid var(--line,#ffffff2b);border-radius:16px;background:var(--bg,#14101a);color:var(--ink,#eee);padding:22px 26px;width:min(460px,90vw);font:inherit}dialog.ask::backdrop{background:rgba(0,0,0,.45)}dialog.ask h2{margin:0 0 12px}dialog.ask .row{display:flex;gap:8px;margin-top:16px}@media(max-width:700px){#newver:not(.news){font-size:0;width:42px;height:42px;padding:0}#newver:not(.news)::before{content:"\21bb";font-size:20px}}
+dialog.ask[open]{display:block}dialog.ask>div.row{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}dialog.ask h2{font-size:26px;margin:0 0 10px}
